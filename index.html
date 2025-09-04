@@ -1,0 +1,251 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Sweet Bliss - Pâtisseries</title>
+  <style>
+    /* --- RESET --- */
+    * {margin: 0; padding: 0; box-sizing: border-box;}
+    body {font-family: 'Poppins', sans-serif; background: #fff; color: #333;}
+    a {text-decoration: none; color: inherit;}
+
+    /* --- HEADER --- */
+    header {
+      background: #fdf6f8;
+      padding: 20px 10%;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+    }
+    header h1 {
+      font-size: 1.5rem;
+      color: #d46a85;
+      font-weight: bold;
+    }
+    nav a {
+      margin: 0 15px;
+      font-size: 1rem;
+      color: #333;
+      transition: color 0.3s;
+    }
+    nav a:hover {color: #d46a85;}
+
+    /* --- HERO AVEC BACKGROUND --- */
+    .hero {
+      position: relative;
+      background: url("./Images/diana-light-aCwFvhmt4Zs-unsplash.jpg") no-repeat center center/cover;
+      padding: 120px 20px;
+      text-align: center;
+      color: #fff;
+    }
+    .hero::before {
+      content: "";
+      position: absolute;
+      top: 0; left: 0; right: 0; bottom: 0;
+      background: rgba(212, 106, 133, 0.5); /* voile rose semi-transparent */
+    }
+    .hero h2, .hero button {
+      position: relative; /* pour rester au-dessus du voile */
+    }
+    .hero h2 {
+      font-size: 3rem;
+      margin-bottom: 20px;
+      animation: fadeInDown 1.2s ease;
+    }
+    .hero button {
+      padding: 12px 30px;
+      border: none;
+      border-radius: 30px;
+      background: #fff;
+      color: #d46a85;
+      font-size: 1rem;
+      cursor: pointer;
+      transition: transform 0.3s, background 0.3s, color 0.3s;
+    }
+    .hero button:hover {
+      background: #d46a85;
+      color: #fff;
+      transform: scale(1.05);
+    }
+
+    /* --- PRODUCTS --- */
+    .products {
+      padding: 60px 10%;
+      background: #fff;
+      text-align: center;
+    }
+    .products h3 {
+      font-size: 2rem;
+      margin-bottom: 40px;
+      color: #222;
+    }
+    .cards {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 20px;
+    }
+    .card {
+      background: #fdf6f8;
+      border-radius: 20px;
+      padding: 20px;
+      box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+      transition: transform 0.3s, opacity 0.6s;
+      opacity: 0;
+      transform: translateY(30px);
+    }
+    .card.show {
+      opacity: 1;
+      transform: translateY(0);
+    }
+    .card img {
+      width: 100%;
+      border-radius: 15px;
+      margin-bottom: 15px;
+    }
+    .card h4 {
+      margin: 10px 0;
+      font-size: 1.2rem;
+      color: #d46a85;
+    }
+    .price {
+      font-weight: bold;
+      color: #333;
+      margin-bottom: 10px;
+    }
+    .card button {
+      padding: 8px 20px;
+      border: none;
+      border-radius: 20px;
+      background: #d46a85;
+      color: #fff;
+      cursor: pointer;
+      transition: background 0.3s;
+    }
+    .card button:hover {background: #b44f68;}
+
+    /* --- PROMO --- */
+    .promo {
+      background: #f6e8eb;
+      padding: 50px 10%;
+      text-align: center;
+    }
+    .promo h3 {
+      font-size: 2rem;
+      margin-bottom: 15px;
+      color: #222;
+    }
+    .promo p {margin-bottom: 20px;}
+    .promo button {
+      padding: 12px 30px;
+      border-radius: 30px;
+      border: none;
+      background: #d46a85;
+      color: #fff;
+      font-size: 1rem;
+      cursor: pointer;
+    }
+
+    /* --- FOOTER --- */
+    footer {
+      background: #333;
+      color: #fff;
+      text-align: center;
+      padding: 30px 10%;
+      margin-top: 50px;
+    }
+    footer p {margin: 10px 0;}
+
+    /* --- ANIMATIONS --- */
+    @keyframes fadeInDown {
+      from {opacity: 0; transform: translateY(-30px);}
+      to {opacity: 1; transform: translateY(0);}
+    }
+  </style>
+</head>
+<body>
+  <!-- HEADER -->
+  <header>
+    <h1>Sweet Bliss</h1>
+    <nav>
+      <a href="#">Accueil</a>
+      <a href="#produits">Nos Gâteaux</a>
+      <a href="#promo">Promotions</a>
+      <a href="#contact">Contact</a>
+    </nav>
+  </header>
+
+  <!-- HERO -->
+  <section class="hero">
+    <h2>Bite into Happiness</h2>
+    <button>Commander Maintenant</button>
+  </section>
+
+  <!-- PRODUCTS -->
+  <section id="produits" class="products">
+    <h3>Nos Créations Gourmandes</h3>
+    <div class="cards">
+      <div class="card">
+        <img src="./Images/carlos-lugo-JK5DX2McMMc-unsplash.jpg" alt="Gâteau Fraise">
+        <h4>Gâteau Fraise</h4>
+        <p class="price">38 €</p>
+        <button>Commander</button>
+      </div>
+      <div class="card">
+        <img src="./Images/deva-williamson-S2jw81lfrG0-unsplash.jpg" alt="Cupcake Framboise">
+        <h4>Cupcake Framboise</h4>
+        <p class="price">12 €</p>
+        <button>Commander</button>
+      </div>
+      <div class="card">
+        <img src="./Images/heather-barnes-WbZesfqwR-A-unsplash.jpg" alt="Macaron Rose">
+        <h4>Macarons Roses</h4>
+        <p class="price">15 €</p>
+        <button>Commander</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- PROMO -->
+  <section id="promo" class="promo">
+    <h3>Promo Limitée 🎉</h3>
+    <p>-15% sur toutes les pâtisseries pendant le mois de septembre !</p>
+    <button>Profiter</button>
+  </section>
+
+  <!-- FOOTER -->
+  <footer id="contact">
+    <p>📍 123 Rue du Bonheur, Paris</p>
+    <p>📞 01 23 45 67 89</p>
+    <p>📧 contact@sweetbliss.fr</p>
+    <p>&copy; 2025 Sweet Bliss - Tous droits réservés</p>
+  </footer>
+
+  <script>
+    // Smooth scroll
+    document.querySelectorAll('nav a').forEach(anchor => {
+      anchor.addEventListener('click', function(e) {
+        e.preventDefault();
+        document.querySelector(this.getAttribute('href')).scrollIntoView({
+          behavior: 'smooth'
+        });
+      });
+    });
+
+    // Animation apparition des cards
+    const cards = document.querySelectorAll('.card');
+    const observer = new IntersectionObserver(entries => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('show');
+        }
+      });
+    }, { threshold: 0.3 });
+
+    cards.forEach(card => observer.observe(card));
+  </script>
+</body>
+</html>
